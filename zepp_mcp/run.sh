@@ -15,6 +15,7 @@ const env = {
   PORT: o.port,
   SYNC_ENABLED: o.sync_enabled,
   SYNC_BACKFILL_DAYS: o.sync_backfill_days,
+  MEMORY_LIMIT_MB: o.memory_limit_mb || 256,
 };
 for (const [k, v] of Object.entries(env)) console.log("export " + k + "=" + q(v));
 ')"
@@ -27,6 +28,27 @@ fi
 export ZEPP_DB_PATH=/data/zepp.db
 export OAUTH_STORE_PATH=/data/oauth-store.json
 export NODE_NO_WARNINGS=1
-node /relay.js &
-echo "[addon] starting zepp-cloud-mcp, public URL $OAUTH_ISSUER"
-exec tsx src/server-node.ts
+
+# A marker that only a clean stop removes: if it is still there from this boot, the
+# container was killed from outside (for example by the kernel when memory ran out).
+marker=/data/running
+boot=$(cat /proc/sys/kernel/random/boot_id)
+if [ -f "$marker" ] && [ "$(cat "$marker")" = "$boot" ]; then
+  node /addon/notify.mjs unclean "container was killed"
+fi
+echo "$boot" > "$marker"
+
+echo "[addon] starting zepp-cloud-mcp, public URL $OAUTH_ISSUER, heap cap ${MEMORY_LIMIT_MB}MB"
+node --max-old-space-size="$MEMORY_LIMIT_MB" --import /addon/preload.mjs /app/server.mjs &
+child=$!
+stop() { kill -TERM "$child" 2>/dev/null; wait "$child"; rm -f "$marker"; exit 0; }
+trap stop TERM INT
+set +e
+wait "$child"
+code=$?
+set -e
+# The server stopped on its own: record it, maybe notify, and exit non-zero so the watchdog restarts it.
+rm -f "$marker"
+node /addon/notify.mjs "exit $code"
+[ "$code" -eq 0 ] && code=1
+exit "$code"
