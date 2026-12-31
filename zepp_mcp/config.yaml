@@ -13,7 +13,7 @@ init: false
 homeassistant_api: true
 # The server always binds 127.0.0.1:<port> inside the container. addon/preload.mjs exposes it on
 # port 8789 on the internal add-on network only (no host ports are published), so the
-# Cloudflared add-on reaches it at http://local-zepp-mcp:8789 and nothing on the LAN can.
+# Cloudflared add-on reaches it at http://d110e6db-zepp-mcp:8789 and nothing on the LAN can.
 host_network: false
 options:
   zepp_app_token: ""

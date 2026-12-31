@@ -1,5 +1,13 @@
 # Zepp MCP app for Home Assistant
 
-The local Home Assistant app in `zepp_mcp/`; see `zepp_mcp/README.md`.
+A Home Assistant app repository with one app, in `zepp_mcp/`; see `zepp_mcp/README.md`.
 
-Deploy with `./deploy.sh` (set `ZEPP_HOST=root@<pi address>` if `homeassistant.local` doesn't resolve). It copies `zepp_mcp/` to `/local_apps/zepp_mcp` on the Pi and has Home Assistant rebuild the app. Bump `version` in `zepp_mcp/config.yaml` with every change.
+## Install
+
+In Home Assistant: Settings → Apps → Install app → ⋮ → Repositories, add `https://github.com/XorJoep/zepp-mcp-app`, then install **Zepp MCP** and fill in its configuration.
+
+## Release
+
+Bump `version` in `zepp_mcp/config.yaml` with every change and merge to `main`. Home Assistant then offers the update; it builds the image on the device.
+
+`deploy.sh` is the old way: it installs a separate *local* copy of the app over SSH, with its own data. Don't use it next to the repository install.
