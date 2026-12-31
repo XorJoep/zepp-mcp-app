@@ -3,10 +3,13 @@ FROM node:22-bookworm-slim AS build
 # Pinned upstream commit (2026-10-21). Bump deliberately, not implicitly.
 ARG ZEPP_MCP_REF=c26680ef0c0506fb932d2fb8afa0866e721d6494
 
+COPY patches /patches
+
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git ca-certificates \
  && git clone https://github.com/aryarfani/zepp-cloud-mcp.git /src \
  && cd /src && git checkout "$ZEPP_MCP_REF" \
+ && git apply --verbose /patches/*.patch \
  && npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
 # Compile once here instead of running tsx (a second node process plus esbuild) at every start.

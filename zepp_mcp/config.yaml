@@ -1,5 +1,5 @@
 name: Zepp MCP
-version: "0.2.0"
+version: "0.2.1"
 slug: zepp_mcp
 description: Read-only MCP server for Amazfit / Zepp data (zepp-cloud-mcp), with OAuth for Claude custom connectors
 url: https://github.com/aryarfani/zepp-cloud-mcp
