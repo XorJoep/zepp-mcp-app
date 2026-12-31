@@ -22,3 +22,9 @@ const log = () => {
 };
 setTimeout(log, 60000).unref();
 setInterval(log, every).unref();
+
+// Daily steps for Home Assistant. A problem here must never stop the MCP server.
+if (process.env.PUBLISH_STEPS !== 'false') {
+  import('/app/ha-steps.mjs').then(m => m.startStepsFeed())
+    .catch(e => console.log('[steps] feed not started: ' + e.message));
+}

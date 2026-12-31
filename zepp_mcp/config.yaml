@@ -1,5 +1,5 @@
 name: Zepp MCP
-version: "0.2.1"
+version: "0.3.0"
 slug: zepp_mcp
 description: Read-only MCP server for Amazfit / Zepp data (zepp-cloud-mcp), with OAuth for Claude custom connectors
 url: https://github.com/aryarfani/zepp-cloud-mcp
@@ -9,7 +9,7 @@ arch:
 startup: application
 boot: auto
 init: false
-# Lets the app post a notification when it keeps crashing.
+# Lets the app post notifications and write the daily steps statistic.
 homeassistant_api: true
 # The server always binds 127.0.0.1:<port> inside the container. addon/preload.mjs exposes it on
 # port 8789 on the internal add-on network only (no host ports are published), so the
@@ -26,6 +26,7 @@ options:
   port: 8788
   sync_enabled: true
   sync_backfill_days: 90
+  publish_steps: true
   memory_limit_mb: 256
 schema:
   zepp_app_token: password
@@ -38,4 +39,5 @@ schema:
   port: port
   sync_enabled: bool
   sync_backfill_days: int(1,730)
+  publish_steps: bool
   memory_limit_mb: int(128,2048)

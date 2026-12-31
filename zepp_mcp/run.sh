@@ -15,6 +15,7 @@ const env = {
   PORT: o.port,
   SYNC_ENABLED: o.sync_enabled,
   SYNC_BACKFILL_DAYS: o.sync_backfill_days,
+  PUBLISH_STEPS: o.publish_steps !== false,
   MEMORY_LIMIT_MB: o.memory_limit_mb || 256,
 };
 for (const [k, v] of Object.entries(env)) console.log("export " + k + "=" + q(v));
